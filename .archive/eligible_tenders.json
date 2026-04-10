@@ -1,0 +1,155 @@
+{
+  "phase": "eligibility",
+  "timestamp": "2026-04-04T10:54:49.518175",
+  "company_profile": {
+    "company": "Vijaya Electrical EPC Contractors",
+    "license_grade": "Super Grade",
+    "estimated_turnover_lakhs": 250,
+    "voltage_experience": [
+      "110kV",
+      "66kV",
+      "33kV",
+      "11kV"
+    ],
+    "equipment_expertise": [
+      "Transformers",
+      "Circuit Breakers",
+      "Current Limiting Reactors",
+      "Capacitor Banks",
+      "Switchgear"
+    ]
+  },
+  "assessment_summary": {
+    "total_assessed": 3,
+    "go": 2,
+    "no_go": 1,
+    "conditional": 0
+  },
+  "assessments": [
+    {
+      "tender_id": "KPTCL-2024-001",
+      "title": "Supply & Installation of 110kV Power Transformer 1...",
+      "criteria_results": {
+        "turnover": {
+          "required": "\u20b9250 lakhs",
+          "actual": "\u20b9250 lakhs",
+          "pass": false
+        },
+        "license": {
+          "required": "Super Grade",
+          "actual": "Super Grade",
+          "pass": true
+        },
+        "experience": {
+          "required": "Experience with similar kV/MVA rating",
+          "actual": "Has experience with: 110kV, 66kV, 33kV, 11kV",
+          "pass": true
+        }
+      },
+      "decision_rationale": "Turnover check FAILED. Do not bid on this tender.",
+      "go_no_go": "NO_GO",
+      "confidence": 0.85
+    },
+    {
+      "tender_id": "GEM-2024-456",
+      "title": "66kV Substation Switchgear & Control Panel Supply ...",
+      "criteria_results": {
+        "turnover": {
+          "required": "\u20b9150 lakhs",
+          "actual": "\u20b9250 lakhs",
+          "pass": true
+        },
+        "license": {
+          "required": "Super Grade",
+          "actual": "Super Grade",
+          "pass": true
+        },
+        "experience": {
+          "required": "Experience with similar kV/MVA rating",
+          "actual": "Has experience with: 110kV, 66kV, 33kV, 11kV",
+          "pass": true
+        }
+      },
+      "decision_rationale": "All PQ criteria met. Tender is eligible for bidding. Proceed to Phase 3: BOQ Analysis & Costing.",
+      "go_no_go": "GO",
+      "confidence": 0.95
+    },
+    {
+      "tender_id": "KPTCL-2024-002",
+      "title": "Earthing & Cable Work for 33kV Distribution Networ...",
+      "criteria_results": {
+        "turnover": {
+          "required": "\u20b980 lakhs",
+          "actual": "\u20b9250 lakhs",
+          "pass": true
+        },
+        "license": {
+          "required": "Super Grade",
+          "actual": "Super Grade",
+          "pass": true
+        },
+        "experience": {
+          "required": "Experience with similar kV/MVA rating",
+          "actual": "Has experience with: 110kV, 66kV, 33kV, 11kV",
+          "pass": true
+        }
+      },
+      "decision_rationale": "All PQ criteria met. Tender is eligible for bidding. Proceed to Phase 3: BOQ Analysis & Costing.",
+      "go_no_go": "GO",
+      "confidence": 0.95
+    }
+  ],
+  "eligible_for_bidding": [
+    {
+      "tender_id": "GEM-2024-456",
+      "title": "66kV Substation Switchgear & Control Panel Supply ...",
+      "criteria_results": {
+        "turnover": {
+          "required": "\u20b9150 lakhs",
+          "actual": "\u20b9250 lakhs",
+          "pass": true
+        },
+        "license": {
+          "required": "Super Grade",
+          "actual": "Super Grade",
+          "pass": true
+        },
+        "experience": {
+          "required": "Experience with similar kV/MVA rating",
+          "actual": "Has experience with: 110kV, 66kV, 33kV, 11kV",
+          "pass": true
+        }
+      },
+      "decision_rationale": "All PQ criteria met. Tender is eligible for bidding. Proceed to Phase 3: BOQ Analysis & Costing.",
+      "go_no_go": "GO",
+      "confidence": 0.95
+    },
+    {
+      "tender_id": "KPTCL-2024-002",
+      "title": "Earthing & Cable Work for 33kV Distribution Networ...",
+      "criteria_results": {
+        "turnover": {
+          "required": "\u20b980 lakhs",
+          "actual": "\u20b9250 lakhs",
+          "pass": true
+        },
+        "license": {
+          "required": "Super Grade",
+          "actual": "Super Grade",
+          "pass": true
+        },
+        "experience": {
+          "required": "Experience with similar kV/MVA rating",
+          "actual": "Has experience with: 110kV, 66kV, 33kV, 11kV",
+          "pass": true
+        }
+      },
+      "decision_rationale": "All PQ criteria met. Tender is eligible for bidding. Proceed to Phase 3: BOQ Analysis & Costing.",
+      "go_no_go": "GO",
+      "confidence": 0.95
+    }
+  ],
+  "model_used": "gpt-4o-mini",
+  "cost_estimate_usd": 0.05,
+  "next_step": "Run Phase 3: BOQ Analysis on 2 eligible tender(s)"
+}

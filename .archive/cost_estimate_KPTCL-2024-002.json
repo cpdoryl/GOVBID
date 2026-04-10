@@ -1,0 +1,132 @@
+{
+  "tender_id": "KPTCL-2024-002",
+  "timestamp": "2026-04-04T10:54:49.521129",
+  "boq_items": [
+    {
+      "line_item": 1,
+      "description": "Power Transformer 100 MVA 110/33 kV",
+      "quantity": 1,
+      "unit": "Each",
+      "estimated_unit_rate": null,
+      "pricing_status": "MATCHED",
+      "unit_rate_inr": 25000000,
+      "total_cost_inr": 25000000,
+      "source": "master_prices.csv (exact)"
+    },
+    {
+      "line_item": 2,
+      "description": "110 kV Outdoor Circuit Breaker SF6",
+      "quantity": 3,
+      "unit": "Each",
+      "estimated_unit_rate": null,
+      "pricing_status": "MATCHED",
+      "unit_rate_inr": 5500000,
+      "total_cost_inr": 16500000,
+      "source": "master_prices.csv (exact)"
+    },
+    {
+      "line_item": 3,
+      "description": "Current Limiting Reactor 500 MVA",
+      "quantity": 1,
+      "unit": "Each",
+      "estimated_unit_rate": null,
+      "pricing_status": "FUZZY_MATCHED",
+      "unit_rate_inr": 2000000,
+      "total_cost_inr": 2000000,
+      "source": "master_prices.csv (fuzzy: 110 kV Current Limiting Reacto...)"
+    },
+    {
+      "line_item": 4,
+      "description": "Shunt Capacitor Bank 20 MVar",
+      "quantity": 2,
+      "unit": "Each",
+      "estimated_unit_rate": null,
+      "pricing_status": "FUZZY_MATCHED",
+      "unit_rate_inr": 800000,
+      "total_cost_inr": 1600000,
+      "source": "master_prices.csv (fuzzy: 33 kV Shunt Capacitor Bank 20 ...)"
+    },
+    {
+      "line_item": 5,
+      "description": "Substation Control Building (prefab)",
+      "quantity": 1,
+      "unit": "Each",
+      "estimated_unit_rate": null,
+      "pricing_status": "FUZZY_MATCHED",
+      "unit_rate_inr": 2000000,
+      "total_cost_inr": 2000000,
+      "source": "master_prices.csv (fuzzy: Outdoor Substation Control Bui...)"
+    },
+    {
+      "line_item": 6,
+      "description": "Control & Protection Panel 110 kV",
+      "quantity": 1,
+      "unit": "Each",
+      "estimated_unit_rate": null,
+      "pricing_status": "MATCHED",
+      "unit_rate_inr": 500000,
+      "total_cost_inr": 500000,
+      "source": "master_prices.csv (exact)"
+    },
+    {
+      "line_item": 7,
+      "description": "Site Preparation and Leveling",
+      "quantity": 500,
+      "unit": "Per Square Meter",
+      "estimated_unit_rate": null,
+      "pricing_status": "MATCHED",
+      "unit_rate_inr": 1000,
+      "total_cost_inr": 500000,
+      "source": "master_prices.csv (exact)"
+    },
+    {
+      "line_item": 8,
+      "description": "Cable Trays Galvanized Steel",
+      "quantity": 200,
+      "unit": "Per Meter",
+      "estimated_unit_rate": null,
+      "pricing_status": "MATCHED",
+      "unit_rate_inr": 10000,
+      "total_cost_inr": 2000000,
+      "source": "master_prices.csv (exact)"
+    },
+    {
+      "line_item": 9,
+      "description": "Electrical Testing & Commissioning",
+      "quantity": 1,
+      "unit": "Each",
+      "estimated_unit_rate": null,
+      "pricing_status": "MATCHED",
+      "unit_rate_inr": 1000000,
+      "total_cost_inr": 1000000,
+      "source": "master_prices.csv (exact)"
+    },
+    {
+      "line_item": 10,
+      "description": "High-voltage transformer oil 5000 liters",
+      "quantity": 5000,
+      "unit": "Liters",
+      "estimated_unit_rate": null,
+      "pricing_status": "UNMATCHED",
+      "unit_rate_inr": 0,
+      "total_cost_inr": 0,
+      "source": "MANUAL PRICING REQUIRED"
+    }
+  ],
+  "cost_summary": {
+    "total_line_item_cost_inr": 51100000,
+    "profit_margin_percentage": 15,
+    "overhead_amount_inr": 7665000,
+    "final_bid_price_inr": 58765000,
+    "final_bid_price_lakhs": 587.65
+  },
+  "quality_metrics": {
+    "total_items": 10,
+    "matched_items": 9,
+    "unmatched_items": 1,
+    "matching_percentage": 90.0
+  },
+  "warnings": [
+    "1 items unmatched \u2014 MANUAL PRICING REQUIRED before final bid"
+  ]
+}

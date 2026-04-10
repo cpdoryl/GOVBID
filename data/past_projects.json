@@ -1,0 +1,89 @@
+{
+  "projects": [
+    {
+      "name": "Jayadeva 66kV Substation Project",
+      "client": "Karnataka Power Corporation Limited",
+      "voltage_level": "66kV",
+      "scope": "Full EPC - Design, Supply & Installation",
+      "value_inr": 45000000,
+      "completion_date": "2021-06-30",
+      "duration_months": 18,
+      "key_deliverables": [
+        "66kV Power Transformer 50 MVA",
+        "66kV Circuit Breaker (SF6)",
+        "Current Limiting Reactor",
+        "Control & Protection System",
+        "Complete Civil Works & Earthing"
+      ],
+      "completion_status": "On-time, within budget",
+      "highlights": "Successfully completed within 18 months with zero safety incidents"
+    },
+    {
+      "name": "36-Hour Emergency Transformer Replacement",
+      "client": "Private Industrial Client",
+      "voltage_level": "33kV",
+      "scope": "Emergency replacement & installation",
+      "value_inr": 5000000,
+      "completion_date": "2022-03-15",
+      "duration_hours": 36,
+      "key_deliverables": [
+        "Faulty transformer removal",
+        "New 5 MVA transformer supply",
+        "Complete installation & commissioning"
+      ],
+      "completion_status": "Completed ahead of schedule",
+      "highlights": "Mobilized team within 4 hours, commissioned within 36 hours to minimize downtime"
+    },
+    {
+      "name": "Bellary 110kV Substation Upgrade",
+      "client": "KPTCL - Karnataka Power Transmission",
+      "voltage_level": "110kV",
+      "scope": "Substation upgrade with new equipment",
+      "value_inr": 120000000,
+      "completion_date": "2020-12-31",
+      "duration_months": 24,
+      "key_deliverables": [
+        "110kV Power Transformer 100 MVA",
+        "Three 110kV Circuit Breakers (SF6)",
+        "Shunt & Series Capacitor Banks",
+        "Complete SCADA integration",
+        "Substation Building"
+      ],
+      "completion_status": "Completed with commendation",
+      "highlights": "Awarded 'Best Quality Execution' by KPTCL for zero defects in commissioning"
+    },
+    {
+      "name": "Raichur 33kV Distribution Network",
+      "client": "BESCOM - Bangalore Electricity Supply Company",
+      "voltage_level": "33kV",
+      "scope": "Supply & Installation of 10 Distribution Substations",
+      "value_inr": 50000000,
+      "completion_date": "2019-09-30",
+      "duration_months": 12,
+      "key_deliverables": [
+        "10x 5 MVA Transformers",
+        "30x Vacuum Circuit Breakers",
+        "Capacitor Banks",
+        "Control Systems"
+      ],
+      "completion_status": "Completed ahead of schedule",
+      "highlights": "Delivered 2 months early; zero defects during energization"
+    }
+  ],
+  "company_strengths": [
+    "Emergency response capability (36-hour deployment)",
+    "Experience with 110kV, 66kV, 33kV transmission systems",
+    "Proven track record with KPTCL and state electricity boards",
+    "Zero-defect quality record in commissioning",
+    "In-house design, procurement, and installation teams",
+    "Super Grade contractor with full licensing"
+  ],
+  "equipment_expertise": [
+    "Power Transformers (up to 100 MVA, 110kV)",
+    "Circuit Breakers (SF6 & Vacuum types)",
+    "Reactors & Capacitor Banks",
+    "Protection & Control Systems (modern SCADA)",
+    "High-voltage Cable & Busbar systems",
+    "Substation Civil Works"
+  ]
+}

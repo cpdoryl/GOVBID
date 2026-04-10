@@ -1,0 +1,9 @@
+anthropic>=0.40.0
+openai>=1.50.0
+google-generativeai>=0.8.0
+firecrawl-py>=1.0.0
+pandas>=2.0.0
+pdfplumber>=0.11.0
+python-dotenv>=1.0.0
+openpyxl>=3.1.0
+requests>=2.31.0

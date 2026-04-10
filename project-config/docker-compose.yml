@@ -1,0 +1,112 @@
+version: '3.9'
+
+services:
+  # PostgreSQL 15 Database with pgvector
+  postgres:
+    image: pgvector/pgvector:pg15-latest
+    container_name: govbid_postgres
+    environment:
+      POSTGRES_USER: govbid_user
+      POSTGRES_PASSWORD: govbid_password
+      POSTGRES_DB: govbid_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/01-init.sql
+    networks:
+      - govbid_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U govbid_user -d govbid_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis 7 Cache & Message Broker
+  redis:
+    image: redis:7-alpine
+    container_name: govbid_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - govbid_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin for Database Management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: govbid_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@govbid.local
+      PGADMIN_DEFAULT_PASSWORD: admin_password
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - govbid_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ../src/backend
+      dockerfile: Dockerfile
+    container_name: govbid_backend
+    environment:
+      - DATABASE_URL=postgresql://govbid_user:govbid_password@postgres:5432/govbid_db
+      - REDIS_URL=redis://redis:6379/0
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - API_ENVIRONMENT=development
+      - API_DEBUG=true
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../src/backend:/app
+      - /app/__pycache__
+    networks:
+      - govbid_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # React Frontend
+  frontend:
+    build:
+      context: ../src/frontend
+      dockerfile: Dockerfile
+    container_name: govbid_frontend
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../src/frontend:/app
+      - /app/node_modules
+    networks:
+      - govbid_network
+    depends_on:
+      - backend
+    command: npm run dev
+
+volumes:
+  postgres_data:
+  redis_data:
+  pgadmin_data:
+
+networks:
+  govbid_network:
+    driver: bridge

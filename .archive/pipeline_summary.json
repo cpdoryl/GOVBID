@@ -1,0 +1,22 @@
+{
+  "pipeline": "full_4_phases",
+  "timestamp": "2026-04-04T10:54:49.524049",
+  "duration_minutes": 0.0,
+  "statistics": {
+    "tenders_discovered": 3,
+    "eligible_tenders": 2,
+    "bids_generated": 2
+  },
+  "phases_completed": [
+    "discovery",
+    "eligibility",
+    "estimation",
+    "bid_writing"
+  ],
+  "output_files": [
+    "tenders.json",
+    "eligible_tenders.json",
+    "cost_estimate_*.json (for 2 tenders)",
+    "technical_bid_*.txt (for 2 tenders)"
+  ]
+}

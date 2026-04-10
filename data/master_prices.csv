@@ -1,0 +1,44 @@
+Item Name,Unit,Rate (INR),Category
+Power Transformer 100 MVA 110/33 kV,Each,25000000,Transformer
+Power Transformer 50 MVA 66/11 kV,Each,12500000,Transformer
+Distribution Transformer 5 MVA 33/0.433 kV,Each,2500000,Transformer
+110 kV Outdoor Circuit Breaker SF6,Each,5500000,Switchgear
+66 kV Outdoor Circuit Breaker SF6,Each,3000000,Switchgear
+33 kV Outdoor Circuit Breaker SF6,Each,1500000,Switchgear
+11 kV Vacuum Circuit Breaker,Each,350000,Switchgear
+110 kV Current Limiting Reactor 500 MVA,Each,2000000,Equipment
+66 kV Current Limiting Reactor 300 MVA,Each,1200000,Equipment
+33 kV Shunt Capacitor Bank 20 MVar,Each,800000,Equipment
+33 kV Series Capacitor Bank 10 MVar,Each,1000000,Equipment
+110 kV Disconnect Switch Double Break,Each,800000,Switchgear
+66 kV Disconnect Switch Double Break,Each,500000,Switchgear
+33 kV Disconnect Switch Single Break,Each,150000,Switchgear
+110 kV Lightning Arrester MOSA,Piece,50000,Equipment
+66 kV Lightning Arrester MOSA,Piece,30000,Equipment
+33 kV Lightning Arrester MOSA,Piece,15000,Equipment
+11 kV Lightning Arrester MOSA,Piece,5000,Equipment
+110 kV Earthing Disconnector,Each,400000,Switchgear
+66 kV Earthing Disconnector,Each,250000,Switchgear
+Outdoor Substation Control Building (prefab),Each,2000000,Civil
+Transmission Tower 220 kV Double Circuit,Each,5000000,Civil
+Transmission Tower 110 kV Single Circuit,Each,2500000,Civil
+Control & Protection Panel 110 kV,Each,500000,Controls
+SCADA System Installation,Each,2000000,Controls
+Optical Fiber Cable (single mode) armored,Per KM,200000,Cable
+Power Cable 110 kV XLPE 800 sqmm,Per KM,2000000,Cable
+Power Cable 33 kV XLPE 240 sqmm,Per KM,400000,Cable
+Substation Earthing (complete setup),Each,1000000,Civil
+Cable Trays Galvanized Steel,Per Meter,10000,Cable
+Cable Glands 110 kV,Piece,25000,Accessories
+Insulator Ceramic Disc 110 kV,Piece,20000,Accessories
+Insulator Composite 33 kV,Piece,8000,Accessories
+Busbar Copper 150 SQmm,Per Meter,15000,Accessories
+Busbar Aluminum 200 SQmm,Per Meter,8000,Accessories
+Site Preparation and Leveling,Per Square Meter,1000,Civil
+Concrete Foundation (RCC),Per Cubic Meter,8000,Civil
+Steel Structure Fabrication & Erection,Per Ton,50000,Civil
+Painting & Coating,Per Square Meter,500,Civil
+Civil Works Testing & Commissioning,Each,500000,Testing
+Electrical Testing & Commissioning,Each,1000000,Testing
+Cable Laying & Termination,Per Kilometer,500000,Installation
+Stringing & Tensioning,Per Kilometer,300000,Installation

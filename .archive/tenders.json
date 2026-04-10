@@ -1,0 +1,55 @@
+{
+  "phase": "discovery",
+  "timestamp": "2026-04-04T10:54:49.517129",
+  "mode": "manual",
+  "tenders_discovered": 3,
+  "tenders": [
+    {
+      "id": "KPTCL-2024-001",
+      "title": "Supply & Installation of 110kV Power Transformer 100 MVA at Belgaum Substation",
+      "tender_value_lakhs": 250,
+      "deadline": "2026-05-19T10:54:49.497535",
+      "portal": "KPTCL",
+      "keywords_matched": [
+        "110kV",
+        "Transformer",
+        "Supply & Installation"
+      ],
+      "relevance_score": 0.95,
+      "source_url": "https://kptcl.karnataka.gov.in/tender/KPTCL-2024-001",
+      "description": "Tender for supply, installation & commissioning of 110kV transformer at Belgaum substation"
+    },
+    {
+      "id": "GEM-2024-456",
+      "title": "66kV Substation Switchgear & Control Panel Supply for GeM Portal",
+      "tender_value_lakhs": 150,
+      "deadline": "2026-05-09T10:54:49.497535",
+      "portal": "GeM",
+      "keywords_matched": [
+        "66kV",
+        "Substation",
+        "Switchgear"
+      ],
+      "relevance_score": 0.88,
+      "source_url": "https://gem.gov.in/tender/GEM-2024-456",
+      "description": "Complete supply of 66kV switchgear, circuit breakers and control panels"
+    },
+    {
+      "id": "KPTCL-2024-002",
+      "title": "Earthing & Cable Work for 33kV Distribution Network",
+      "tender_value_lakhs": 80,
+      "deadline": "2026-04-24T10:54:49.497535",
+      "portal": "KPTCL",
+      "keywords_matched": [
+        "33kV",
+        "Distribution"
+      ],
+      "relevance_score": 0.72,
+      "source_url": "https://kptcl.karnataka.gov.in/tender/KPTCL-2024-002",
+      "description": "Earthing work and cable laying for 33kV distribution network"
+    }
+  ],
+  "model_used": "gemini-1.5-flash",
+  "cost_estimate_usd": 0.05,
+  "next_step": "Run Phase 2: Eligibility Assessment (gatekeeper.py)"
+}
