@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 
 // Layouts
 import MainLayout from './components/Layout/MainLayout';
 import AuthLayout from './components/Layout/AuthLayout';
+
+// Common Components
+import ProtectedRoute from './components/Common/ProtectedRoute';
+import NotificationCenter from './components/Common/NotificationCenter';
 
 // Pages - Auth
 import LoginPage from './pages/auth/LoginPage';
@@ -24,17 +28,6 @@ import TeamManagementPage from './pages/organization/TeamManagementPage';
 import AnalyticsPage from './pages/analytics/AnalyticsPage';
 import SettingsPage from './pages/settings/SettingsPage';
 
-// Protected Route Component
-const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated } = useSelector((state) => state.auth);
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return children;
-};
-
 // Public Route Component (redirect to dashboard if already logged in)
 const PublicRoute = ({ children }) => {
   const { isAuthenticated } = useSelector((state) => state.auth);
@@ -47,8 +40,31 @@ const PublicRoute = ({ children }) => {
 };
 
 function App() {
+  const dispatch = useDispatch();
+
+  // Initialize auth from localStorage on app load
+  useEffect(() => {
+    const user = localStorage.getItem('user');
+    const accessToken = localStorage.getItem('accessToken');
+    const refreshToken = localStorage.getItem('refreshToken');
+
+    if (user && accessToken) {
+      dispatch({
+        type: 'auth/loginSuccess',
+        payload: {
+          user: JSON.parse(user),
+          tokens: {
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          },
+        },
+      });
+    }
+  }, [dispatch]);
+
   return (
     <BrowserRouter>
+      <NotificationCenter />
       <Routes>
         {/* Public Routes */}
         <Route element={<AuthLayout />}>
@@ -85,7 +101,7 @@ function App() {
               <MainLayout />
             </ProtectedRoute>
           }
-        >
+>
           <Route path="/dashboard" element={<DashboardPage />} />
 
           {/* Tender Routes */}

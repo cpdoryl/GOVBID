@@ -1,74 +1,83 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import api from '../../services/api';
+import useAuth from '../../hooks/useAuth';
+import useForm from '../../hooks/useForm';
+import useNotification from '../../hooks/useNotification';
 
 function SignupPage() {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    acceptTerms: false,
-  });
+  const { register, loading, clearError } = useAuth();
+  const { showError, showSuccess } = useNotification();
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData({
-      ...formData,
-      [name]: type === 'checkbox' ? checked : value,
-    });
+  // Validation function
+  const validateForm = (values) => {
+    const newErrors = {};
+
+    if (!values.name) {
+      newErrors.name = 'Full name is required';
+    } else if (values.name.length < 2) {
+      newErrors.name = 'Name must be at least 2 characters';
+    }
+
+    if (!values.email) {
+      newErrors.email = 'Email is required';
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) {
+      newErrors.email = 'Invalid email address';
+    }
+
+    if (!values.password) {
+      newErrors.password = 'Password is required';
+    } else if (values.password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters';
+    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(values.password)) {
+      newErrors.password = 'Password must contain uppercase, lowercase, and numbers';
+    }
+
+    if (!values.confirmPassword) {
+      newErrors.confirmPassword = 'Please confirm your password';
+    } else if (values.password !== values.confirmPassword) {
+      newErrors.confirmPassword = 'Passwords do not match';
+    }
+
+    if (!values.acceptTerms) {
+      newErrors.acceptTerms = 'You must accept the terms and conditions';
+    }
+
+    return newErrors;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
+  // Form hook
+  const form = useForm(
+    {
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+      acceptTerms: false,
+    },
+    async (values) => {
+      try {
+        await register(values.name, values.email, values.password);
+        showSuccess('Registration successful! Redirecting to login...');
+        setTimeout(() => navigate('/login'), 1500);
+      } catch (err) {
+        const errorMessage = err.message || 'Registration failed';
+        showError(errorMessage);
+      }
+    },
+    validateForm
+  );
 
-    if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
-      return;
-    }
-
-    if (!formData.acceptTerms) {
-      setError('You must accept the terms and conditions');
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      await api.post('/auth/register', {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-      });
-
-      navigate('/login', {
-        state: { message: 'Registration successful. Please log in.' },
-      });
-    } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed');
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    return () => clearError();
+  }, [clearError]);
 
   return (
     <div className="w-full">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">Create Account</h2>
 
-      {error && (
-        <div className="alert alert-error mb-4">
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-          </svg>
-          <span>{error}</span>
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={form.handleSubmit} className="space-y-4">
+        {/* Name Field */}
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
             Full Name
@@ -77,14 +86,22 @@ function SignupPage() {
             id="name"
             type="text"
             name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
+            value={form.values.name}
+            onChange={form.handleChange}
+            onBlur={form.handleBlur}
             placeholder="John Doe"
-            className="w-full"
+            className={`w-full ${
+              form.touched.name && form.errors.name
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                : ''
+            }`}
           />
+          {form.touched.name && form.errors.name && (
+            <p className="mt-1 text-sm text-red-600">{form.errors.name}</p>
+          )}
         </div>
 
+        {/* Email Field */}
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
             Email Address
@@ -93,14 +110,22 @@ function SignupPage() {
             id="email"
             type="email"
             name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
+            value={form.values.email}
+            onChange={form.handleChange}
+            onBlur={form.handleBlur}
             placeholder="you@example.com"
-            className="w-full"
+            className={`w-full ${
+              form.touched.email && form.errors.email
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                : ''
+            }`}
           />
+          {form.touched.email && form.errors.email && (
+            <p className="mt-1 text-sm text-red-600">{form.errors.email}</p>
+          )}
         </div>
 
+        {/* Password Field */}
         <div>
           <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
             Password
@@ -109,17 +134,25 @@ function SignupPage() {
             id="password"
             type="password"
             name="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
+            value={form.values.password}
+            onChange={form.handleChange}
+            onBlur={form.handleBlur}
             placeholder="••••••••"
-            className="w-full"
+            className={`w-full ${
+              form.touched.password && form.errors.password
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                : ''
+            }`}
           />
+          {form.touched.password && form.errors.password && (
+            <p className="mt-1 text-sm text-red-600">{form.errors.password}</p>
+          )}
           <p className="text-xs text-gray-500 mt-1">
             Minimum 8 characters with uppercase, lowercase, and numbers
           </p>
         </div>
 
+        {/* Confirm Password Field */}
         <div>
           <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
             Confirm Password
@@ -128,22 +161,31 @@ function SignupPage() {
             id="confirmPassword"
             type="password"
             name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            required
+            value={form.values.confirmPassword}
+            onChange={form.handleChange}
+            onBlur={form.handleBlur}
             placeholder="••••••••"
-            className="w-full"
+            className={`w-full ${
+              form.touched.confirmPassword && form.errors.confirmPassword
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                : ''
+            }`}
           />
+          {form.touched.confirmPassword && form.errors.confirmPassword && (
+            <p className="mt-1 text-sm text-red-600">{form.errors.confirmPassword}</p>
+          )}
         </div>
 
+        {/* Terms Checkbox */}
         <div className="flex items-start gap-2">
           <input
             id="acceptTerms"
             type="checkbox"
             name="acceptTerms"
-            checked={formData.acceptTerms}
-            onChange={handleChange}
-            className="mt-1"
+            checked={form.values.acceptTerms}
+            onChange={form.handleChange}
+            onBlur={form.handleBlur}
+            className="mt-1 rounded"
           />
           <label htmlFor="acceptTerms" className="text-sm text-gray-600">
             I agree to the{' '}
@@ -156,9 +198,17 @@ function SignupPage() {
             </a>
           </label>
         </div>
+        {form.touched.acceptTerms && form.errors.acceptTerms && (
+          <p className="text-sm text-red-600">{form.errors.acceptTerms}</p>
+        )}
 
-        <button type="submit" disabled={loading} className="btn btn-primary w-full">
-          {loading ? (
+        {/* Submit Button */}
+        <button
+          type="submit"
+          disabled={form.isSubmitting || loading}
+          className="btn btn-primary w-full"
+        >
+          {form.isSubmitting || loading ? (
             <span className="flex items-center justify-center gap-2">
               <div className="spinner"></div>
               Creating account...
@@ -169,6 +219,7 @@ function SignupPage() {
         </button>
       </form>
 
+      {/* Login Link */}
       <div className="mt-6 text-center">
         <p className="text-gray-600">
           Already have an account?{' '}
